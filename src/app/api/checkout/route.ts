@@ -148,7 +148,7 @@ export async function POST(request: Request) {
     return privateJson({ cart: updated.data });
   }
 
-  if (step === "payment") {
+  if (step === "payment" || step === "pay_and_complete") {
     const providerId = cleanField(parsed.data.providerId, 120);
     if (!providerId) {
       return privateJson({ error: "Selecciona un método de pago." }, 400);
@@ -156,6 +156,35 @@ export async function POST(request: Request) {
     const current = await getCart(cartId, token, CHECKOUT_CART_FIELDS);
     if (!current.ok) {
       return privateJson({ error: current.message }, current.status);
+    }
+    if (!current.data.regionId) {
+      return privateJson({ error: "No pudimos validar la región del carrito." }, 409);
+    }
+    const providers = await listPaymentProviders(current.data.regionId);
+    if (!providers.ok) {
+      return privateJson({ error: providers.message }, providers.status);
+    }
+    if (!providers.data.some((provider) => provider.id === providerId)) {
+      return privateJson({ error: "El método de pago seleccionado no está disponible para este carrito." }, 400);
+    }
+    if (step === "pay_and_complete") {
+      // Collection identity comes only from the server-side cart, never the browser.
+      const ensured = await ensurePaymentSession(
+        current.data.id,
+        current.data.paymentCollectionId,
+        providerId,
+        token,
+      );
+      if (!ensured.ok) {
+        return privateJson({ error: ensured.message }, ensured.status);
+      }
+      const completed = await completeCart(current.data.id, token);
+      if (!completed.ok) {
+        return privateJson({ error: completed.message, code: completed.code }, completed.status);
+      }
+      await clearCartIdCookie();
+      await setLastOrderCookie(completed.data.order.id);
+      return privateJson({ order: completed.data.order });
     }
     const updated = await initializePaymentSession(
       current.data,
@@ -166,34 +195,6 @@ export async function POST(request: Request) {
       return privateJson({ error: updated.message }, updated.status);
     }
     return privateJson({ cart: updated.data });
-  }
-
-  if (step === "pay_and_complete") {
-    const providerId = cleanField(parsed.data.providerId, 120);
-    if (!providerId) {
-      return privateJson({ error: "Selecciona un método de pago." }, 400);
-    }
-    const existingCollectionId =
-      cleanField(parsed.data.paymentCollectionId, 120) || null;
-    const ensured = await ensurePaymentSession(
-      cartId,
-      existingCollectionId,
-      providerId,
-      token,
-    );
-    if (!ensured.ok) {
-      return privateJson({ error: ensured.message }, ensured.status);
-    }
-    const completed = await completeCart(cartId, token);
-    if (!completed.ok) {
-      return privateJson(
-        { error: completed.message, code: completed.code },
-        completed.status,
-      );
-    }
-    await clearCartIdCookie();
-    await setLastOrderCookie(completed.data.order.id);
-    return privateJson({ order: completed.data.order });
   }
 
   if (step === "complete") {

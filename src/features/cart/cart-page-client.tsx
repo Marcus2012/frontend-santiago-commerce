@@ -234,7 +234,7 @@ export function CartPageClient({ initialCart }: { initialCart: Cart | null }) {
 
         <p className="cart-trust-note mt-4">
           <ShieldCheck size={15} aria-hidden="true" />
-          <span>Compra 100% segura · Tus datos protegidos</span>
+          <span>Revisa los detalles de tu pedido antes de confirmar</span>
         </p>
       </aside>
     </div>

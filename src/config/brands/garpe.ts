@@ -80,6 +80,8 @@ export type BrandConfig = {
   highlights: readonly Highlight[];
   categoryVisuals: Readonly<Record<string, CategoryVisual>>;
   defaultCategoryIcon: BrandIconName;
+  catalogFeaturedCategoryHandle?: string;
+  catalogFeaturedDemoImage?: AuthorizedImage;
 };
 
 /*
@@ -152,7 +154,7 @@ export const garpeBrand: BrandConfig = {
   // Imagen decorativa de fondo del footer (se puede reemplazar por fotografía de santo en 1080 px).
   footerImage: img("banner-virgen.jpg", "", 510, 186),
   highlights: [
-    { id: "secure", icon: "shield", title: "Compra segura", text: "Tus datos protegidos", commercial: true, enabled: true, topbar: true, topbarLabel: "Compra 100% segura" },
+    { id: "secure", icon: "shield", title: "Compra segura", text: "Tus datos protegidos", commercial: true, enabled: false, topbar: true, topbarLabel: "Compra segura" },
     { id: "shipping", icon: "truck", title: "Envíos a todo el Perú", text: "Rápido y seguro", commercial: true, enabled: false, topbar: true },
     { id: "quality", icon: "award", title: "Calidad garantizada", text: "Productos originales", commercial: true, enabled: false },
     { id: "payments", icon: "card", title: "Pagos confiables", text: "Yape, Plin, tarjetas y más", commercial: true, enabled: false, topbar: true },
@@ -171,4 +173,11 @@ export const garpeBrand: BrandConfig = {
     devocionales: { image: categoryImages.devocionales, icon: "book" },
   },
   defaultCategoryIcon: "cross",
+  catalogFeaturedCategoryHandle: "cruces",
+  catalogFeaturedDemoImage: {
+    src: "/demo/religiosos/cruces.png",
+    alt: "Ilustración DEMO de cruces; no es una fotografía del producto.",
+    width: 1254,
+    height: 1254,
+  },
 };

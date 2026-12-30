@@ -5,6 +5,8 @@ import { ChevronRight, Home, SlidersHorizontal, X } from "lucide-react";
 import { isAllowedImageSrc } from "@/config/env.public";
 import { getStoreOrigin } from "@/config/env.server";
 import { storefront } from "@/config/storefront";
+import { isLocalDemoEnabled } from "@/config/demo";
+import { CatalogDemoProducts } from "@/features/demo/catalog-demo-products";
 import {
   getCategories,
   getCollections,
@@ -373,6 +375,28 @@ export async function CatalogPage({
       : null;
   const hasBannerMedia = Boolean(bannerLeft || bannerRight);
 
+  // Group only products present in this result page; filters and totals stay in Medusa.
+  const featuredCategory = !search && !query && !selectedCollectionHandle
+    ? categoryResult.data.find((item) =>
+        item.handle === storefront.catalogFeaturedCategoryHandle &&
+        (!selectedCategoryHandle || item.handle === selectedCategoryHandle),
+      )
+    : undefined;
+  const featuredResult = featuredCategory && !selectedCategoryHandle
+    ? await getProducts({ categoryId: featuredCategory.id, page, order })
+    : null;
+  const featuredIds = new Set(
+    (featuredResult?.data.products ?? (featuredCategory ? result.data.products : []))
+      .map((product) => product.id),
+  );
+  const featuredProducts = result.data.products.filter((product) => featuredIds.has(product.id));
+  const remainingProducts = result.data.products.filter((product) => !featuredIds.has(product.id));
+  const showDemoImage = isLocalDemoEnabled(process.env.APP_ENV, process.env.STOREFRONT_DEMO_CATALOG);
+  const showDemoCatalog = showDemoImage &&
+    isLocalDemoEnabled(process.env.APP_ENV, process.env.STOREFRONT_DEMO_HOME) &&
+    !search && !categoryHandle && !selectedCategoryHandle &&
+    !selectedCollectionHandle && !query && page === 1;
+
   return (
     <>
       {breadcrumbSchema && (
@@ -546,11 +570,32 @@ export async function CatalogPage({
             )}
 
             {result.data.products.length > 0 ? (
-              <div className="product-grid catalog-product-grid">
-                {result.data.products.map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-              </div>
+              <>
+                {featuredCategory && featuredProducts.length > 0 && (
+                  <section className="catalog-category-section" aria-labelledby="featured-category-title">
+                    <div className="catalog-category-heading">
+                      <h2 id="featured-category-title">{featuredCategory.name}</h2>
+                      <p>Artículos del catálogo del comercio</p>
+                    </div>
+                    <div className="product-grid catalog-product-grid">
+                      {featuredProducts.map((product) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          demoImage={showDemoImage ? storefront.catalogFeaturedDemoImage : undefined}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+                {remainingProducts.length > 0 && (
+                  <div className="product-grid catalog-product-grid">
+                    {remainingProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+                )}
+              </>
             ) : (
               <EmptyState
                 search={Boolean(query)}
@@ -571,6 +616,8 @@ export async function CatalogPage({
                 action={hasAnyFilter}
               />
             )}
+
+            {showDemoCatalog && <CatalogDemoProducts />}
 
             {pages > 1 && (
               <nav aria-label="Paginación del catálogo" className="pagination">

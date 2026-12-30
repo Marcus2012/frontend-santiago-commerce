@@ -1,5 +1,6 @@
 import { Suspense, type CSSProperties } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronRight, ShoppingBag } from "lucide-react";
@@ -11,6 +12,8 @@ import { EmptyState } from "@/components/commerce/empty-state";
 import { ProductCard } from "@/components/product/product-card";
 import { isAllowedImageSrc } from "@/config/env.public";
 import { storefront } from "@/config/storefront";
+import { isLocalDemoEnabled } from "@/config/demo";
+import { HomeDemoProducts } from "@/features/demo/home-demo-products";
 import { getCategories, getCollections, getProducts } from "@/lib/medusa/catalog";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -117,6 +120,12 @@ async function HomeCategoriesSection() {
 }
 
 async function HomeLatestProducts() {
+  if (isLocalDemoEnabled(process.env.APP_ENV, process.env.STOREFRONT_DEMO_HOME)) {
+    // Keep examples out of prerendered HTML and shared route caches.
+    await connection();
+    return <HomeDemoProducts />;
+  }
+
   const products = await getProducts({ limit: 4 });
 
   if (products.data.products.length > 0) {
@@ -229,12 +238,12 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      <section className="latest-section">
+      <section className="latest-section" aria-labelledby="latest-products-title">
         <div className="container-shell section-space">
           <div className="section-heading-row">
             <div>
               <p className="eyebrow">Novedades</p>
-              <h2>Explora nuestros artículos</h2>
+              <h2 id="latest-products-title">Explora nuestros artículos</h2>
             </div>
             <Link href="/catalogo" className="text-link">
               Ver catálogo <ArrowRight size={17} aria-hidden="true" />

@@ -36,6 +36,8 @@ export default defineConfig({
         PORT: "3100",
         HOSTNAME: "127.0.0.1",
         APP_ENV: "local",
+        STOREFRONT_DEMO_HOME: "true",
+        STOREFRONT_DEMO_CATALOG: "true",
         STOREFRONT_ORIGIN: "http://127.0.0.1:3100",
         MEDUSA_BACKEND_URL: "http://127.0.0.1:4010",
         MEDUSA_PUBLISHABLE_KEY: "pk_fixture_isolated_only",

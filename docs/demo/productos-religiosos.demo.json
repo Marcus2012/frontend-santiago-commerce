@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "dataset_id": "demo-articulos-religiosos-cliente",
   "metadata": {
     "title": "Catálogo ilustrativo de artículos religiosos",
-    "purpose": "Revisión de categorías, nombres y variantes con el cliente",
+    "purpose": "Revisión del catálogo y simulación local de una compra sin cobros ni pedidos reales",
     "locale": "es-PE",
     "currency_code": "pen",
     "demo_only": true,
@@ -11,10 +11,18 @@
     "notice": "DEMO: todos los productos y características son ficticios. No representan el catálogo, precios ni disponibilidad de GARPE.",
     "format": "Documento de revisión; no es un payload de importación directa de Medusa.",
     "images_notice": "Ilustraciones de categoría generadas con IA exclusivamente para esta demo. No representan fotografías ni características exactas de productos reales de GARPE. Dos productos pueden compartir la misma imagen de referencia.",
-    "prices_notice": "Sin precios ni stock: deben ser confirmados por el cliente y configurados en Medusa.",
+    "prices_notice": "Precios ficticios en soles exclusivamente para simulaciones. No son precios aprobados de GARPE; no importar a producción.",
     "category_ids_notice": "Los identificadores demo son referencias locales; no son IDs de Medusa.",
     "image_paths": "Rutas relativas a este JSON. Compartir el paquete completo, incluida la carpeta imagenes/.",
-    "image_source": "Generación original con la herramienta integrada imagegen; prompts en PROMPTS_IMAGENES.md."
+    "image_source": "Generación original con la herramienta integrada imagegen; prompts en PROMPTS_IMAGENES.md.",
+    "price_unit": "major_currency_units",
+    "purchase_simulation": {
+      "mode": "browser_only",
+      "real_charges": false,
+      "creates_medusa_orders": false,
+      "collects_personal_data": false,
+      "shipping_and_taxes": "not_simulated"
+    }
   },
   "categories": [
     {
@@ -159,7 +167,13 @@
           "options": {
             "Acabado": "Natural"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 25,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-ROS-001-OSC",
@@ -167,7 +181,13 @@
           "options": {
             "Acabado": "Oscuro"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 28,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -209,7 +229,13 @@
           "options": {
             "Color": "Granate"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 35,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-ROS-002-AZU",
@@ -217,7 +243,13 @@
           "options": {
             "Color": "Azul"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 39,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -259,7 +291,13 @@
           "options": {
             "Acabado": "Plateado"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 12,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-MED-003-DOR",
@@ -267,7 +305,13 @@
           "options": {
             "Acabado": "Dorado"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 15,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -308,7 +352,13 @@
           "options": {
             "Presentación": "Medalla individual"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 15,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -350,7 +400,13 @@
           "options": {
             "Altura": "20 cm"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 45,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-CRU-005-30",
@@ -358,7 +414,13 @@
           "options": {
             "Altura": "30 cm"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 65,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -399,7 +461,13 @@
           "options": {
             "Presentación": "Con base"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 35,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -441,7 +509,13 @@
           "options": {
             "Altura": "15 cm"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 55,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-IMA-007-25",
@@ -449,7 +523,13 @@
           "options": {
             "Altura": "25 cm"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 85,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -490,7 +570,13 @@
           "options": {
             "Altura": "20 cm"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 75,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -531,7 +617,13 @@
           "options": {
             "Presentación": "Individual"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 10,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -573,7 +665,13 @@
           "options": {
             "Color": "Marfil"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 18,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-DEV-010-BLA",
@@ -581,7 +679,13 @@
           "options": {
             "Color": "Blanco"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 20,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -623,7 +727,13 @@
           "options": {
             "Encuadernación": "Tapa blanda"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 65,
+              "demo_only": true
+            }
+          ]
         },
         {
           "sku": "DEMO-LIB-011-TD",
@@ -631,7 +741,13 @@
           "options": {
             "Encuadernación": "Tapa dura"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 95,
+              "demo_only": true
+            }
+          ]
         }
       ]
     },
@@ -672,7 +788,13 @@
           "options": {
             "Formato": "Bolsillo"
           },
-          "prices": []
+          "prices": [
+            {
+              "currency_code": "pen",
+              "amount": 18,
+              "demo_only": true
+            }
+          ]
         }
       ]
     }

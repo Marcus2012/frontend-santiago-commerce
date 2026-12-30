@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, PackageSearch } from "lucide-react";
 import {
   getLastOrderCookie,
   getSessionTokenCookie,
@@ -26,6 +26,7 @@ export default async function Page() {
   if (!lastOrderId) {
     return (
       <section className="container-shell institutional-page">
+        <h1>Confirmación de pedido</h1>
         <EmptyState
           title="No encontramos una confirmación reciente"
           description="Si realizaste un pedido con tu cuenta, puedes consultarlo en tu historial de pedidos."
@@ -41,15 +42,14 @@ export default async function Page() {
     <section className="container-shell institutional-page">
       <div className="confirmation-card">
         <span className="confirmation-icon">
-          <CheckCircle2 size={36} strokeWidth={1.5} aria-hidden="true" />
+          {order ? <CheckCircle2 size={36} strokeWidth={1.5} aria-hidden="true" /> : <PackageSearch size={36} strokeWidth={1.5} aria-hidden="true" />}
         </span>
-        <p className="eyebrow">Pedido confirmado</p>
-        <h1>Gracias por tu compra</h1>
+        <p className="eyebrow">{order ? "Pedido registrado" : "Consulta de pedido"}</p>
+        <h1>{order ? "Gracias por tu compra" : "Consulta tu pedido"}</h1>
         <p className="institutional-lead">
-          Tu pedido fue registrado correctamente en nuestra tienda.
-          {order?.displayId
-            ? ` Referencia: #${order.displayId}.`
-            : ` Referencia interna: ${lastOrderId}.`}
+          {order
+            ? `Tu pedido está registrado en el comercio.${order.displayId ? ` Referencia: #${order.displayId}.` : ""}`
+            : "No podemos verificar los detalles del pedido en esta sesión. Revisa la constancia de tu compra o consulta tu historial si compraste con una cuenta."}
         </p>
 
         {order && (
@@ -66,7 +66,7 @@ export default async function Page() {
               ))}
             </ul>
             <div className="confirmation-total">
-              <span>Total pagado</span>
+              <span>{order.paymentStatus === "captured" ? "Total pagado" : "Total del pedido"}</span>
               <strong>{formatMoney(order.total, order.currency)}</strong>
             </div>
           </div>

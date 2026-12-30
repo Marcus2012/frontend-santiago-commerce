@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PreviewNotice } from "@/components/layout/preview-notice";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -44,6 +45,7 @@ export default function RootLayout({
             Saltar al contenido
           </a>
           <Header />
+          <PreviewNotice />
           <main id="contenido" tabIndex={-1}>
             {children}
           </main>

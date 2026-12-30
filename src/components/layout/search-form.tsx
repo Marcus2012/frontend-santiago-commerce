@@ -27,7 +27,7 @@ export function SearchForm({
             autoCorrect="off"
             spellCheck={false}
             placeholder="¿Qué estás buscando?"
-            className="border-0 pr-13 shadow-none"
+            className="rounded-none border-0 bg-transparent shadow-none"
           />
           <button
             type="submit"

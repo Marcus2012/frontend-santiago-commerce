@@ -1,10 +1,126 @@
 import { test, expect } from "@playwright/test";
 
+test("catálogo: agrupa Cruces sin duplicar productos y muestra imágenes demo identificadas", async ({ page }) => {
+  await page.goto("/catalogo");
+  const categorySection = page.getByRole("region", { name: "Cruces [Fixture]", exact: true });
+  await expect(categorySection).toBeVisible();
+  await expect(page.locator(".catalog-results article:not(.demo-product-card)")).toHaveCount(2);
+  await expect(categorySection.locator("article")).toHaveCount(2);
+  await expect(categorySection.getByText("Imagen DEMO", { exact: true })).toHaveCount(2);
+  const singleVariant = categorySection.locator("article").filter({ hasText: "[FIXTURE] Cruz de Pared Tradicional" });
+  await expect(singleVariant.getByRole("link", { name: "[FIXTURE] Cruz de Pared Tradicional", exact: true })).toHaveAttribute("href", "/productos/fixture-cruz-pared");
+  await expect(singleVariant.getByText(/S\/\s*48\.00/)).toBeVisible();
+  await expect(singleVariant.getByRole("button", { name: /Agregar/ })).toBeEnabled();
+  const image = singleVariant.locator("img");
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveAttribute("src", /cruces\.png/);
+  await expect(image).toHaveJSProperty("complete", true);
+  await expect(image).not.toHaveJSProperty("naturalWidth", 0);
+  await page.goto("/categorias/cruces");
+  await expect(page.getByRole("region", { name: "Cruces [Fixture]", exact: true })).toBeVisible();
+  await page.goto("/catalogo?coleccion=seleccion-devocional");
+  await expect(page.locator(".catalog-category-section")).toHaveCount(0);
+});
+
+test("home: muestra 12 ejemplos con precios ficticios y acceso a compra simulada", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "Explora nuestros artículos" });
+  await expect(section.getByText("Catálogo de demostración.", { exact: true })).toBeVisible();
+  await expect(section.locator("article")).toHaveCount(12);
+  await expect(section.getByRole("heading", { name: "[DEMO] Rosario de cuentas de madera", exact: true })).toBeVisible();
+  await expect(section.getByText("Solo demostración · Sin cobros reales", { exact: true })).toHaveCount(12);
+  await expect(section.getByRole("link", { name: /Probar compra demo de/ })).toHaveCount(12);
+  await expect(section.locator(".product-price")).toHaveCount(12);
+  await expect(section.getByRole("button", { name: /Agregar/ })).toHaveCount(0);
+  await expect(section.locator('a[href^="/productos/"]')).toHaveCount(0);
+  for (const image of await section.getByRole("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    await expect(image).not.toHaveJSProperty("naturalWidth", 0);
+  }
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.goto("/catalogo");
+  await expect(page.locator("[data-demo-catalog] article")).toHaveCount(12);
+});
+
+test("catálogo: seis categorías demo con imágenes, precios y acceso al simulador", async ({ page }) => {
+  await page.goto("/catalogo");
+  const examples = page.getByRole("region", { name: "Catálogos de ejemplo", exact: true });
+  await expect(examples.locator(".catalog-demo-category")).toHaveCount(6);
+  await expect(examples.locator("article")).toHaveCount(12);
+  await expect(examples.locator(".product-price")).toHaveCount(12);
+  await expect(examples.getByRole("button", { name: /Agregar/ })).toHaveCount(0);
+  await expect(examples.getByRole("region", { name: "Rosarios · DEMO", exact: true }).locator("article")).toHaveCount(2);
+  await expect(examples.getByRole("region", { name: "Cruces y crucifijos · DEMO", exact: true }).locator("article")).toHaveCount(2);
+  await examples.getByRole("navigation", { name: "Categorías de ejemplo" }).getByRole("link", { name: "Medallas", exact: true }).click();
+  await expect(page).toHaveURL(/#demo-category-medallas$/);
+  for (const image of await examples.getByRole("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    await expect(image).not.toHaveJSProperty("naturalWidth", 0);
+  }
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await examples.getByRole("link", { name: "Probar compra demo de [DEMO] Medalla de San Benito", exact: true }).click();
+  await expect(page).toHaveURL(/\/demo\/compra\?producto=demo_prod_003$/);
+  await expect(page.getByLabel("Producto demo", { exact: true })).toHaveValue("demo_prod_003");
+  for (const url of ["/catalogo?categoria=cruces", "/catalogo?coleccion=seleccion-devocional", "/catalogo?q=inexistente", "/categorias/cruces"]) {
+    await page.goto(url);
+    await expect(page.locator("[data-demo-catalog]")).toHaveCount(0);
+  }
+});
+
+test("compra demo: variantes, cantidades, rechazo y confirmación sin mutaciones comerciales", async ({ page }) => {
+  const commercialMutations: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET" && new URL(request.url()).pathname.startsWith("/api/")) commercialMutations.push(request.method());
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Probar compra demo de [DEMO] Rosario de cuentas de madera", exact: true }).click();
+  await expect(page).toHaveURL(/\/demo\/compra\?producto=demo_prod_001$/);
+  await expect(page.getByRole("button", { name: "Confirmar compra demo", exact: true })).toBeDisabled();
+  await page.getByLabel("Variante demo", { exact: true }).selectOption("DEMO-ROS-001-OSC");
+  await page.getByRole("button", { name: "Agregar al carrito demo", exact: true }).click();
+  const cart = page.getByRole("region", { name: "Carrito demo", exact: true });
+  await cart.getByRole("combobox", { name: /^Cantidad de/ }).selectOption("2");
+  await expect(cart.locator(".demo-total")).toContainText(/56\.00/);
+  await page.getByLabel("Producto demo", { exact: true }).selectOption("demo_prod_003");
+  await page.getByRole("button", { name: "Agregar al carrito demo", exact: true }).click();
+  await expect(cart.locator(".demo-total")).toContainText(/68\.00/);
+  await page.getByLabel("Resultado del pago simulado").selectOption("rejected");
+  await page.getByRole("button", { name: "Confirmar compra demo", exact: true }).click();
+  await expect(page.locator("#contenido").getByRole("alert")).toContainText("Pago demo rechazado");
+  await expect(cart.locator("li")).toHaveCount(2);
+  await page.getByLabel("Resultado del pago simulado").selectOption("approved");
+  await page.getByRole("button", { name: "Confirmar compra demo", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Compra demo completada", exact: true })).toBeFocused();
+  await expect(page.locator(".demo-confirmation .demo-total")).toContainText(/68\.00/);
+  expect(commercialMutations).toEqual([]);
+  await page.getByRole("button", { name: "Iniciar otra compra demo", exact: true }).click();
+  await page.getByRole("button", { name: "Agregar al carrito demo", exact: true }).click();
+  await cart.getByRole("button", { name: /^Quitar / }).click();
+  await expect(cart.getByText("Tu carrito demo está vacío.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Agregar al carrito demo", exact: true }).click();
+  await page.reload();
+  await expect(cart.getByText("Tu carrito demo está vacío.", { exact: true })).toBeVisible();
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  const missing = await page.goto("/demo/compra?producto=inexistente");
+  expect(missing?.status()).toBe(404);
+});
+
 test("catálogo con región PEN: precios reales, colecciones y chips removibles", async ({
   page,
 }) => {
   await page.goto("/catalogo");
-  await expect(page.getByText("2 artículos")).toBeVisible();
+  await expect(page.getByText("2 artículos", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("link", {
       name: "[FIXTURE] Cruz Tallada San Benito",

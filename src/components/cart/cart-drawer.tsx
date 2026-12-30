@@ -247,7 +247,7 @@ export function CartDrawer() {
 
               <p className="cart-trust-note">
                 <ShieldCheck size={15} aria-hidden="true" />
-                <span>Compra 100% segura · Tus datos protegidos</span>
+                <span>Revisa los detalles de tu pedido antes de confirmar</span>
               </p>
 
               <div className="cart-drawer-actions">

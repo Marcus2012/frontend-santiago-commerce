@@ -11,6 +11,8 @@ Servidor: `server-only`, acceso desde Server Components, acciones o handlers; Wo
 | Variable | Ámbito | Requisito y uso |
 | --- | --- | --- |
 | `APP_ENV` | Servidor/config build | `local`, `staging`, `production`; obligatorio; no reutilizar NODE_ENV para ambientes comerciales |
+| `STOREFRONT_DEMO_HOME` | Servidor, preview | `true` muestra 12 productos ficticios con ilustraciones y precios DEMO en inicio, y habilita `/demo/compra`, una simulación en memoria del navegador sin cobros, datos personales ni pedidos Medusa. Solo funciona con `APP_ENV=local`; desactivado por defecto e ignorado en producción, donde el simulador devuelve 404. Reiniciar Next tras cambiarlo; reconstruir OpenNext antes de su preview. |
+| `STOREFRONT_DEMO_CATALOG` | Servidor, preview | `true`, solo con `APP_ENV=local`, permite una imagen ilustrativa marcada DEMO cuando un artículo de la categoría destacada carece de foto válida. Conserva producto, precio y acciones de Medusa. Junto con `STOREFRONT_DEMO_HOME=true`, muestra seis categorías y doce productos de ejemplo en la primera página del catálogo general, con enlaces a la simulación. Se ocultan con búsqueda o filtro por categoría/colección. Desactivado por defecto e ignorado en producción. |
 | `STOREFRONT_ORIGIN` | Servidor/config build | URL absoluta; localhost:3000 en local; HTTPS por ambiente; origen confiable para canonical/CSRF |
 | `MEDUSA_BACKEND_URL` | Servidor | Requerida para comercio; origen Medusa sin `/store`; HTTPS fuera de local |
 | `MEDUSA_PUBLISHABLE_KEY` | Servidor, no administrativa | Requerida para Store API; restringida a canal GARPE en backend; puede ser pública si se habilita navegador |

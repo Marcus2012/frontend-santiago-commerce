@@ -1,6 +1,8 @@
 # Preview OpenNext de un build de producción. Los valores reales quedan en .dev.vars.
 NEXTJS_ENV=production
 APP_ENV=local
+STOREFRONT_DEMO_HOME=false
+STOREFRONT_DEMO_CATALOG=false
 STOREFRONT_ORIGIN=http://localhost:3000
 MEDUSA_BACKEND_URL=
 MEDUSA_PUBLISHABLE_KEY=

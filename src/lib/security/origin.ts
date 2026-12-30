@@ -39,10 +39,26 @@ export async function readJsonBody<T = Record<string, unknown>>(
     return { ok: false, status: 413, error: "La solicitud excede el tamaño permitido." };
   }
   try {
-    const raw = await request.text();
-    if (Buffer.byteLength(raw, "utf8") > maxBytes) {
-      return { ok: false, status: 413, error: "La solicitud excede el tamaño permitido." };
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    const reader = request.body?.getReader();
+    if (reader) {
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          totalBytes += value.byteLength;
+          if (totalBytes > maxBytes) {
+            await reader.cancel();
+            return { ok: false, status: 413, error: "La solicitud excede el tamaño permitido." };
+          }
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
     }
+    const raw = Buffer.concat(chunks, totalBytes).toString("utf8");
     if (!raw.trim()) {
       return { ok: true, data: {} as T };
     }

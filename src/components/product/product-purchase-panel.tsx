@@ -291,7 +291,7 @@ export function ProductPurchasePanel({
             </div>
             <p className="cart-trust-note">
               <ShieldCheck size={15} aria-hidden="true" />
-              <span>Compra 100% segura · Tus datos protegidos</span>
+              <span>Revisa los detalles de tu pedido antes de confirmar</span>
             </p>
             <Link href="/contacto" className="text-link">
               ¿Tienes dudas sobre este artículo? Contáctanos{" "}

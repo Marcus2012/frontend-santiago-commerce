@@ -26,7 +26,7 @@ import { ProductImage } from "@/components/product/product-image";
 
 function formatProviderName(id: string): string {
   if (id === "pp_system_default") {
-    return "Pago estándar de prueba (Medusa)";
+    return "Pago de prueba";
   }
   return id.replace(/^pp_/, "").replace(/_/g, " ");
 }
@@ -534,7 +534,7 @@ export function CheckoutClient({
                       />
                       <span className="checkout-radio-label">
                         <strong>{formatProviderName(provider.id)}</strong>
-                        <span>Procesado directamente por Medusa</span>
+                        <span>Método habilitado por el comercio</span>
                       </span>
                     </label>
                   ))}
@@ -626,7 +626,7 @@ export function CheckoutClient({
 
         <p className="cart-trust-note mt-5">
           <ShieldCheck size={15} aria-hidden="true" />
-          <span>Compra 100% segura · Tus datos protegidos</span>
+          <span>Revisa los detalles de tu pedido antes de confirmar</span>
         </p>
       </aside>
     </div>
