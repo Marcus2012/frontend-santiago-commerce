@@ -1,0 +1,26 @@
+# Dependencias y artefactos futuros
+node_modules/
+.cache/
+.next/
+.open-next/
+.wrangler/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Configuración local y secretos; conservar solo plantillas
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+.aws/
+*.pem
+*.key
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
