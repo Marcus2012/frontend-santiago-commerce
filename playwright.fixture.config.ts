@@ -26,7 +26,7 @@ export default defineConfig({
       timeout: 30000,
     },
     {
-      command: "node .next/standalone/server.js",
+      command: "node scripts/serve-fixture-storefront.mjs",
       url: "http://127.0.0.1:3100",
       reuseExistingServer: false,
       stdout: "ignore",

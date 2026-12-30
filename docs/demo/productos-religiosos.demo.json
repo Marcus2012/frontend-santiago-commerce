@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.1.0",
+  "dataset_id": "demo-articulos-religiosos-cliente",
+  "metadata": {
+    "title": "Catálogo ilustrativo de artículos religiosos",
+    "purpose": "Revisión de categorías, nombres y variantes con el cliente",
+    "locale": "es-PE",
+    "currency_code": "pen",
+    "demo_only": true,
+    "production_import_allowed": false,
+    "notice": "DEMO: todos los productos y características son ficticios. No representan el catálogo, precios ni disponibilidad de GARPE.",
+    "format": "Documento de revisión; no es un payload de importación directa de Medusa.",
+    "images_notice": "Ilustraciones de categoría generadas con IA exclusivamente para esta demo. No representan fotografías ni características exactas de productos reales de GARPE. Dos productos pueden compartir la misma imagen de referencia.",
+    "prices_notice": "Sin precios ni stock: deben ser confirmados por el cliente y configurados en Medusa.",
+    "category_ids_notice": "Los identificadores demo son referencias locales; no son IDs de Medusa.",
+    "image_paths": "Rutas relativas a este JSON. Compartir el paquete completo, incluida la carpeta imagenes/.",
+    "image_source": "Generación original con la herramienta integrada imagegen; prompts en PROMPTS_IMAGENES.md."
+  },
+  "categories": [
+    {
+      "id": "demo_cat_rosarios",
+      "name": "Rosarios",
+      "handle": "rosarios",
+      "description": "Propuesta de categoría para rosarios y denarios.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/rosarios.png",
+        "alt": "Ilustración DEMO de un rosario de cuentas de madera; referencia de categoría, no fotografía del producto.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "demo_cat_medallas",
+      "name": "Medallas",
+      "handle": "medallas",
+      "description": "Propuesta de categoría para medallas devocionales.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/medallas.png",
+        "alt": "Ilustración DEMO de medallas devocionales; referencia de categoría, no fotografía del producto.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "demo_cat_cruces",
+      "name": "Cruces y crucifijos",
+      "handle": "cruces",
+      "description": "Propuesta de categoría para cruces de pared, de mesa y colgantes.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/cruces.png",
+        "alt": "Ilustración DEMO de un crucifijo de pared y una cruz de mesa; referencia de categoría.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "demo_cat_imagenes",
+      "name": "Imágenes y estatuas",
+      "handle": "imagenes-y-estatuas",
+      "description": "Propuesta de categoría para imágenes religiosas decorativas.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/imagenes.png",
+        "alt": "Ilustración DEMO de imágenes de la Virgen María y del Sagrado Corazón; referencia de categoría.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "demo_cat_devocionales",
+      "name": "Artículos devocionales",
+      "handle": "articulos-devocionales",
+      "description": "Propuesta de categoría para escapularios, velas y accesorios de oración.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/devocionales.png",
+        "alt": "Ilustración DEMO de un escapulario y una vela; referencia de categoría.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "demo_cat_libros",
+      "name": "Biblias y libros de oración",
+      "handle": "biblias-y-libros",
+      "description": "Propuesta de categoría editorial; ediciones y derechos pendientes de confirmar.",
+      "parent_category_id": null,
+      "image": {
+        "url": "./imagenes/libros.png",
+        "alt": "Ilustración DEMO de una Biblia y libros de oración sin edición real; referencia de categoría.",
+        "role": "category_reference",
+        "demo_only": true,
+        "ai_generated": true,
+        "represents_actual_product": false,
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "demo_prod_001",
+      "title": "[DEMO] Rosario de cuentas de madera",
+      "handle": "demo-rosario-cuentas-madera",
+      "description": "Ejemplo ficticio de rosario con cuentas de madera y crucifijo. Materiales, medidas y presentación sujetos a revisión del cliente.",
+      "category_ids": [
+        "demo_cat_rosarios"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/rosarios.png",
+          "alt": "Ilustración DEMO de un rosario de cuentas de madera; referencia de categoría, no fotografía del producto.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Acabado",
+          "values": [
+            "Natural",
+            "Oscuro"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-ROS-001-NAT",
+          "title": "Natural",
+          "options": {
+            "Acabado": "Natural"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-ROS-001-OSC",
+          "title": "Oscuro",
+          "options": {
+            "Acabado": "Oscuro"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_002",
+      "title": "[DEMO] Rosario de cuentas de vidrio",
+      "handle": "demo-rosario-cuentas-vidrio",
+      "description": "Propuesta ilustrativa de rosario con cuentas de vidrio. Los colores son ejemplos para revisar el selector de variantes.",
+      "category_ids": [
+        "demo_cat_rosarios"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/rosarios.png",
+          "alt": "Ilustración DEMO de un rosario de cuentas de madera; referencia de categoría, no fotografía del producto.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Color",
+          "values": [
+            "Granate",
+            "Azul"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-ROS-002-GRA",
+          "title": "Granate",
+          "options": {
+            "Color": "Granate"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-ROS-002-AZU",
+          "title": "Azul",
+          "options": {
+            "Color": "Azul"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_003",
+      "title": "[DEMO] Medalla de San Benito",
+      "handle": "demo-medalla-san-benito",
+      "description": "Ejemplo ficticio de medalla devocional de San Benito. Acabado ilustrativo, sin afirmar composición en metales preciosos.",
+      "category_ids": [
+        "demo_cat_medallas"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/medallas.png",
+          "alt": "Ilustración DEMO de medallas devocionales; referencia de categoría, no fotografía del producto.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Acabado",
+          "values": [
+            "Plateado",
+            "Dorado"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-MED-003-PLA",
+          "title": "Plateado",
+          "options": {
+            "Acabado": "Plateado"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-MED-003-DOR",
+          "title": "Dorado",
+          "options": {
+            "Acabado": "Dorado"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_004",
+      "title": "[DEMO] Medalla de la Virgen Milagrosa",
+      "handle": "demo-medalla-virgen-milagrosa",
+      "description": "Propuesta de medalla de la Virgen Milagrosa para revisar la organización del catálogo. No incluye cadena ni certificación de material.",
+      "category_ids": [
+        "demo_cat_medallas"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/medallas.png",
+          "alt": "Ilustración DEMO de medallas devocionales; referencia de categoría, no fotografía del producto.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Presentación",
+          "values": [
+            "Medalla individual"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-MED-004",
+          "title": "Medalla individual",
+          "options": {
+            "Presentación": "Medalla individual"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_005",
+      "title": "[DEMO] Crucifijo de madera para pared",
+      "handle": "demo-crucifijo-madera-pared",
+      "description": "Ejemplo ficticio de crucifijo de pared. Tamaños propuestos para ilustrar variantes, pendientes de confirmar con el cliente.",
+      "category_ids": [
+        "demo_cat_cruces"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/cruces.png",
+          "alt": "Ilustración DEMO de un crucifijo de pared y una cruz de mesa; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Altura",
+          "values": [
+            "20 cm",
+            "30 cm"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-CRU-005-20",
+          "title": "20 cm",
+          "options": {
+            "Altura": "20 cm"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-CRU-005-30",
+          "title": "30 cm",
+          "options": {
+            "Altura": "30 cm"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_006",
+      "title": "[DEMO] Cruz de mesa",
+      "handle": "demo-cruz-mesa",
+      "description": "Propuesta ilustrativa de cruz con base para mesa. Diseño y dimensiones pendientes de validación.",
+      "category_ids": [
+        "demo_cat_cruces"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/cruces.png",
+          "alt": "Ilustración DEMO de un crucifijo de pared y una cruz de mesa; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Presentación",
+          "values": [
+            "Con base"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-CRU-006",
+          "title": "Con base",
+          "options": {
+            "Presentación": "Con base"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_007",
+      "title": "[DEMO] Imagen de la Virgen María",
+      "handle": "demo-imagen-virgen-maria",
+      "description": "Ejemplo ficticio de imagen decorativa de la Virgen María. No representa una fotografía ni una pieza real del comercio.",
+      "category_ids": [
+        "demo_cat_imagenes"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/imagenes.png",
+          "alt": "Ilustración DEMO de imágenes de la Virgen María y del Sagrado Corazón; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Altura",
+          "values": [
+            "15 cm",
+            "25 cm"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-IMA-007-15",
+          "title": "15 cm",
+          "options": {
+            "Altura": "15 cm"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-IMA-007-25",
+          "title": "25 cm",
+          "options": {
+            "Altura": "25 cm"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_008",
+      "title": "[DEMO] Imagen del Sagrado Corazón de Jesús",
+      "handle": "demo-imagen-sagrado-corazon",
+      "description": "Propuesta ilustrativa de imagen del Sagrado Corazón de Jesús para una ficha de producto. Material y acabado por confirmar.",
+      "category_ids": [
+        "demo_cat_imagenes"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/imagenes.png",
+          "alt": "Ilustración DEMO de imágenes de la Virgen María y del Sagrado Corazón; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Altura",
+          "values": [
+            "20 cm"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-IMA-008-20",
+          "title": "20 cm",
+          "options": {
+            "Altura": "20 cm"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_009",
+      "title": "[DEMO] Escapulario de la Virgen del Carmen",
+      "handle": "demo-escapulario-virgen-carmen",
+      "description": "Ejemplo ficticio de escapulario textil. No se atribuyen bendiciones, certificaciones ni efectos espirituales al producto.",
+      "category_ids": [
+        "demo_cat_devocionales"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/devocionales.png",
+          "alt": "Ilustración DEMO de un escapulario y una vela; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Presentación",
+          "values": [
+            "Individual"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-DEV-009",
+          "title": "Individual",
+          "options": {
+            "Presentación": "Individual"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_010",
+      "title": "[DEMO] Vela devocional decorada",
+      "handle": "demo-vela-devocional",
+      "description": "Propuesta ilustrativa de vela devocional. Composición, dimensiones e instrucciones de uso pendientes de información real.",
+      "category_ids": [
+        "demo_cat_devocionales"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/devocionales.png",
+          "alt": "Ilustración DEMO de un escapulario y una vela; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Color",
+          "values": [
+            "Marfil",
+            "Blanco"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-DEV-010-MAR",
+          "title": "Marfil",
+          "options": {
+            "Color": "Marfil"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-DEV-010-BLA",
+          "title": "Blanco",
+          "options": {
+            "Color": "Blanco"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_011",
+      "title": "[DEMO] Biblia católica",
+      "handle": "demo-biblia-catolica",
+      "description": "Ficha ilustrativa para una Biblia católica. Editorial, traducción, edición, ISBN y autorización de imágenes pendientes; no contiene texto de la obra.",
+      "category_ids": [
+        "demo_cat_libros"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/libros.png",
+          "alt": "Ilustración DEMO de una Biblia y libros de oración sin edición real; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Encuadernación",
+          "values": [
+            "Tapa blanda",
+            "Tapa dura"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-LIB-011-TB",
+          "title": "Tapa blanda",
+          "options": {
+            "Encuadernación": "Tapa blanda"
+          },
+          "prices": []
+        },
+        {
+          "sku": "DEMO-LIB-011-TD",
+          "title": "Tapa dura",
+          "options": {
+            "Encuadernación": "Tapa dura"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "demo_prod_012",
+      "title": "[DEMO] Libro de oraciones",
+      "handle": "demo-libro-oraciones",
+      "description": "Propuesta de ficha para un libro de oraciones. No incluye contenido editorial ni atribuye una edición real.",
+      "category_ids": [
+        "demo_cat_libros"
+      ],
+      "status": "draft",
+      "demo_only": true,
+      "images": [
+        {
+          "url": "./imagenes/libros.png",
+          "alt": "Ilustración DEMO de una Biblia y libros de oración sin edición real; referencia de categoría.",
+          "role": "category_reference",
+          "demo_only": true,
+          "ai_generated": true,
+          "represents_actual_product": false,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "options": [
+        {
+          "title": "Formato",
+          "values": [
+            "Bolsillo"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-LIB-012",
+          "title": "Bolsillo",
+          "options": {
+            "Formato": "Bolsillo"
+          },
+          "prices": []
+        }
+      ]
+    }
+  ]
+}

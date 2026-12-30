@@ -14,7 +14,9 @@ Primera implementación visual del storefront de Artículos Religiosos GARPE, Pe
 - Estados de catálogo vacío, error y páginas 404; metadata y bloqueo de indexación durante esta fase.
 - Lecturas Medusa exclusivamente desde servidor, sin exponer configuración privada al navegador y sin requerir CORS local para estas consultas.
 
-Carrito y cuenta tienen pantallas informativas; todavía no crean carritos, autentican clientes ni procesan pagos. No se ha implementado checkout. Las descripciones editoriales son propuestas para revisión. No se incluyen productos, reseñas, contactos o precios ficticios.
+El código actual incluye carrito, autenticación, cuenta, direcciones, historial y checkout invitado. La compra y el registro se verificaron contra un backend simulado aislado; esto no acredita pagos ni compras contra el backend real. Las descripciones editoriales son propuestas para revisión. El catálogo ficticio solicitado para el cliente está separado en `docs/demo/` y la aplicación no lo carga.
+
+Revisión actual y límites antes de compartir: [REVIEW_CLIENTE.md](docs/REVIEW_CLIENTE.md). Archivo de ejemplo para el cliente: [productos-religiosos.demo.json](docs/demo/productos-religiosos.demo.json).
 
 ## Ejecutar
 
@@ -48,7 +50,7 @@ npm.cmd run test:e2e
 npm.cmd run test:e2e:fixtures
 ```
 
-Las pruebas `test:e2e` reutilizan el servidor en 3000 si está activo; si no, inician Next en desarrollo (11 pruebas exitosas y 1 omitida en escritorio contra el backend configurado). `test:contracts` valida mapeos de región Perú/PEN, unidades monetarias v2, matriz de variantes y escape JSON-LD (7 pruebas). `test:e2e:fixtures` ejecuta una suite Playwright aislada en `tests/fixtures/` contra un servidor local de fixtures identificados para validar galería, selector de variantes, precios PEN, colecciones, chips removibles, relacionados y reflow a 320 px (4 pruebas en escritorio y móvil) mientras el backend real aún no publica productos.
+Las pruebas `test:e2e` reutilizan el servidor en 3000 si está activo; si no, inician Next en desarrollo (13 pruebas exitosas y 1 omitida en escritorio en la revisión del 30/12/2026). `test:contracts` valida mapeos de región Perú/PEN, unidades monetarias v2, matriz de variantes y escape JSON-LD (7 pruebas). Antes de `test:e2e:fixtures`, ejecutar `npm.cmd run build`: la suite utiliza el build standalone y prepara sus archivos `public/` y `.next/static/` automáticamente. Los fixtures identificados y aislados validan galería, variantes, precios PEN, colecciones, filtros, reflow, carrito, cupón, compra invitada simulada y registro con una comprobación de aislamiento de sesión (6 pruebas en escritorio y móvil). Esto no valida una pasarela real ni el aislamiento completo de caché entre compradores.
 
 No se ha medido Lighthouse ni CWV de campo. Las pruebas de pago, autenticación, inventario y aislamiento de carritos corresponden a etapas posteriores.
 
@@ -60,13 +62,13 @@ No se ha medido Lighthouse ni CWV de campo. Las pruebas de pago, autenticación,
 - `src/features/catalog`: composición del catálogo y formularios de filtro.
 - `src/lib/medusa/catalog.ts`: lecturas REST de Store API, mapeos y manejo de errores. El SDK se añadirá cuando se confirme la versión exacta backend y el caso de uso lo requiera.
 
-El banner actual es una composición tipográfica decorativa. La categoría sin fotografía usa una inicial, sin presentarla como imagen de un artículo. Para fotografías remotas se requiere `NEXT_PUBLIC_IMAGE_CDN_ORIGIN` HTTPS y un archivo autorizado; en Workers está previsto el binding `IMAGES`. No usar recortes del mockup como fotografías comerciales.
+La configuración actual referencia imágenes provisionales en `public/brand/garpe/`, descritas en el código como recortes de mockups autorizados provisionalmente. La revisión de esta entrega no verifica esa autorización; antes de compartir material comercial debe confirmarse su procedencia y sustituirse por originales cuando corresponda. La categoría sin fotografía usa una inicial. Para fotografías remotas se requiere `NEXT_PUBLIC_IMAGE_CDN_ORIGIN` HTTPS y un archivo autorizado; en Workers está previsto el binding `IMAGES`.
 
 ## Estado del comercio
 
-La última consulta al backend devuelve una categoría «Cruces», cero productos accesibles y ninguna región. Faltan región Perú/PEN, productos publicados en el canal correcto, versión backend y originales de logo/fotografías. WhatsApp solo aparece si se proporciona un número comercial válido en la variable pública correspondiente; no se tomó el teléfono del mockup.
+La revisión visual del 30/12/2026 muestra la categoría «Cruces» y un producto, «Cruz comunión», con precio contextual PEN y sin fotografía visible. La consulta histórica de cero productos y ninguna región está documentada en `docs/CONNECTION_STATUS.md`; no debe interpretarse como el estado actual. Falta confirmar la versión backend, el catálogo aprobado, los datos comerciales y los originales de marca/fotografías. WhatsApp solo aparece si se proporciona un número comercial válido en la variable pública correspondiente.
 
-Todas las lecturas de esta base usan `no-store`; la caché pública selectiva se habilitará con la estrategia de invalidación validada. `robots.txt` bloquea el rastreo durante la preparación. Antes de publicar se deben completar checkout, datos comerciales, contenido legal, SEO, CSP y validaciones de producción; este preview no es una tienda lista para vender.
+El catálogo público utiliza revalidación de 60–300 segundos y tags; las solicitudes de carrito, autenticación y checkout usan `no-store`. Existe un endpoint protegido de invalidación; ver [integración middleware](docs/MIDDLEWARE_INTEGRATION.md). El entorno de preparación mantiene `noindex`. Antes de publicar se deben validar pagos, aislamiento de datos privados, datos comerciales, contenido legal, SEO, CSP y ejecución en Workers; este preview no es una tienda lista para vender.
 
 ## Capturas y documentación
 
